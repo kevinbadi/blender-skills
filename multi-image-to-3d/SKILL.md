@@ -129,7 +129,7 @@ for area in bpy.context.screen.areas:
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `ai_model` | `latest` | Use `latest` to follow Meshy's current default. To pin `meshy-6` geometry, set `texture_model` to `meshy-7` or `meshy-n1` (with `enable_pbr: false` for `meshy-n1`), or set both `should_texture` and `enable_pbr` to `false` for mesh only |
+| `ai_model` | `latest` | Use `latest` to follow Meshy's current default. To pin Meshy 6 geometry, set `ai_model: "meshy-6"`. For textures, set `texture_model: "meshy-7"` (`remove_lighting` has no effect); for mesh only, set `should_texture` and `enable_pbr` to `false` |
 | `topology` | `triangle` | `quad` or `triangle` mesh |
 | `target_polycount` | `30000` | 100–300,000 polygons |
 | `enable_pbr` | `true` | Metallic/roughness/normal maps |
