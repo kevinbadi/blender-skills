@@ -36,11 +36,12 @@ DATA_URI="data:image/png;base64,${BASE64_IMAGE}"
 ```bash
 curl -s https://api.meshy.ai/openapi/v1/image-to-3d \
   -X POST \
+  -A blender-skills \
   -H "Authorization: Bearer ${MESHY_API_KEY}" \
   -H 'Content-Type: application/json' \
   -d '{
     "image_url": "<data_uri_or_public_url>",
-    "ai_model": "meshy-6",
+    "ai_model": "latest",
     "enable_pbr": true,
     "should_remesh": true,
     "should_texture": true,
@@ -55,7 +56,8 @@ Response gives a task ID: `{"result": "<task_id>"}`
 ### Step 3: Poll for Completion
 
 ```bash
-curl -s https://api.meshy.ai/openapi/v1/image-to-3d/<task_id> \
+curl -s "https://api.meshy.ai/openapi/v1/image-to-3d/<task_id>" \
+  -A blender-skills \
   -H "Authorization: Bearer ${MESHY_API_KEY}"
 ```
 
@@ -94,7 +96,7 @@ bpy.ops.view3d.view_selected()
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `ai_model` | `meshy-6` | Model to use. Options: `meshy-5`, `meshy-6`, `latest` |
+| `ai_model` | `latest` | Use `latest` to follow Meshy's current default, or `meshy-6` to pin Meshy 6 |
 | `model_type` | `standard` | `standard` for detail, `lowpoly` for clean game meshes |
 | `topology` | `triangle` | `quad` or `triangle` mesh |
 | `target_polycount` | `30000` | 100–300,000 polygons |

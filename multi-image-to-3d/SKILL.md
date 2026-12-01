@@ -49,7 +49,7 @@ Write payload to a JSON file (base64 strings are too large for CLI args):
 ```python
 payload = {
     "image_urls": image_urls,  # array of 1-4 data URIs or public URLs
-    "ai_model": "meshy-6",
+    "ai_model": "latest",
     "enable_pbr": True,
     "should_texture": True,
     "target_formats": ["glb"]
@@ -64,6 +64,7 @@ Then POST:
 ```bash
 curl -s https://api.meshy.ai/openapi/v1/multi-image-to-3d \
   -X POST \
+  -A blender-skills \
   -H "Authorization: Bearer ${MESHY_API_KEY}" \
   -H 'Content-Type: application/json' \
   -d @output/request.json
@@ -74,7 +75,8 @@ Response: `{"result": "<task_id>"}`
 ### Step 3: Poll for Completion
 
 ```bash
-curl -s https://api.meshy.ai/openapi/v1/multi-image-to-3d/<task_id> \
+curl -s "https://api.meshy.ai/openapi/v1/multi-image-to-3d/<task_id>" \
+  -A blender-skills \
   -H "Authorization: Bearer ${MESHY_API_KEY}"
 ```
 
@@ -127,7 +129,7 @@ for area in bpy.context.screen.areas:
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `ai_model` | `meshy-6` | `meshy-5`, `meshy-6`, or `latest` |
+| `ai_model` | `latest` | To pin Meshy 6 geometry, set `ai_model: "meshy-6"`. For this skill's PBR output, set `texture_model: "meshy-7"` (`remove_lighting` is ignored). For mesh only, set `should_texture` and `enable_pbr` to `false`. |
 | `topology` | `triangle` | `quad` or `triangle` mesh |
 | `target_polycount` | `30000` | 100–300,000 polygons |
 | `enable_pbr` | `true` | Metallic/roughness/normal maps |
@@ -138,6 +140,8 @@ for area in bpy.context.screen.areas:
 | `remove_lighting` | `true` | Clean textures without baked lighting |
 | `image_enhancement` | `true` | Optimize input images |
 | `target_formats` | all | Array: `glb`, `obj`, `fbx`, `stl`, `usdz`, `3mf` |
+
+For stylized 2K base color instead of PBR, use `texture_model: "meshy-n1"` with `enable_pbr: false` and `remove_lighting: false`. Use triangle topology if remeshing. See the [texture model limits](https://docs.meshy.ai/en/api/models#texture-models).
 
 ## Tips for Best Results
 
